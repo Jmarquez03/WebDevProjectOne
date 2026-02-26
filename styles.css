@@ -1,0 +1,363 @@
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  overflow-x: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: aliceblue;
+  color: black;
+  min-height: 100vh;
+}
+
+.top-nav {
+  width: 100%;
+  background-color: white;
+  color: dodgerblue;
+  padding: 12px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.top-nav .logo-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.top-nav .logo-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.nav-inner {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+
+.logo-text {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.main-content {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tweet-compose {
+  background-color: white;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid lightgray;
+}
+
+.compose-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.photo-holder {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 50%;
+  background-color: silver;
+  flex-shrink: 0;
+}
+
+.compose-form {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#tweet-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid lightgray;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 80px;
+}
+
+#tweet-input:focus {
+  outline: none;
+  border-color: dodgerblue;
+  box-shadow: 0 0 0 2px rgba(29, 161, 242, 0.2);
+}
+
+.compose-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#char-count {
+  font-size: 14px;
+  color: gray;
+}
+
+#char-count.warning {
+  color: crimson;
+}
+
+#char-count.over-limit {
+  color: crimson;
+  font-weight: 600;
+}
+
+.btn-tweet {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 9999px;
+  background-color: dodgerblue;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.btn-tweet:hover:not(:disabled) {
+  background-color: steelblue;
+}
+
+.btn-tweet:active:not(:disabled) {
+  background-color: royalblue;
+  transform: scale(0.98);
+}
+
+.btn-tweet:disabled {
+  background-color: darkgray;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.tweet-post {
+  background-color: white;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid lightgray;
+}
+
+.tweet-post-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.tweet-avatar {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+}
+
+.tweet-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.tweet-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 4px;
+  margin-bottom: 4px;
+  width: 100%;
+}
+
+.tweet-name {
+  font-weight: 700;
+  color: black;
+}
+
+.tweet-username,
+.tweet-time {
+  color: gray;
+  font-size: 14px;
+}
+
+.tweet-text {
+  margin: 0 0 8px 0;
+  padding: 0;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: left;
+  width: 100%;
+}
+
+.tweet-actions {
+  display: flex;
+  gap: 24px;
+  padding-top: 4px;
+  width: 100%;
+}
+
+.tweet-action-btn {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  opacity: 0.7;
+  transition: opacity 0.15s ease;
+}
+
+.tweet-action-btn:hover {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 16px 12px;
+  }
+
+  .tweet-compose,
+  .tweet-post {
+    padding: 16px;
+  }
+
+  .compose-row,
+  .tweet-post-row {
+    gap: 12px;
+  }
+
+  .photo-holder {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .tweet-avatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .logo-text {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .top-nav {
+    padding: 8px 12px;
+  }
+
+  .nav-inner {
+    padding: 0;
+  }
+
+  .main-content {
+    padding: 16px 8px;
+  }
+
+  .tweet-compose,
+  .tweet-post {
+    padding: 12px;
+  }
+
+  .compose-row,
+  .tweet-post-row {
+    gap: 8px;
+  }
+
+  .compose-actions {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  #char-count {
+    order: 2;
+    width: 100%;
+    text-align: right;
+  }
+
+  .btn-tweet {
+    order: 1;
+  }
+
+  .tweet-actions {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .main-content {
+    padding: 12px 8px;
+  }
+
+  .tweet-compose,
+  .tweet-post {
+    padding: 10px;
+  }
+
+  .photo-holder {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .tweet-avatar {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .logo-text {
+    font-size: 16px;
+  }
+
+  #tweet-input {
+    font-size: 15px;
+    min-height: 60px;
+  }
+}

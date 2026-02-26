@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tweeter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top-nav">
+    <div class="nav-inner">
+      <div class="logo-icon"><img src="assets/Logo_of_Twitter.svg" alt="Twitter Logo"></div>
+      <h1 class="logo-text">Tweeter</h1>
+    </div>
+  </header>
+  <main class="main-content">
+    <section class="tweet-compose">
+      <div class="compose-row">
+        <div class="photo-holder profile-photo"></div>
+        <div class="compose-form">
+          <textarea
+            id="tweet-input"
+            placeholder="What's happening?"
+            rows="3"
+          ></textarea>
+          <div class="compose-actions">
+            <label id="char-count" for="tweet-input">160 characters remaining</label>
+            <button type="button" id="tweet-btn" class="btn-tweet">tweet</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <article class="tweet-post sample-tweet">
+      <div class="tweet-post-row">
+        <div class="photo-holder tweet-avatar"></div>
+        <div class="tweet-body">
+          <header class="tweet-header">
+            <span class="tweet-name">Jorge Marquez</span>
+            <span class="tweet-username">@ely0rtch</span>
+            <span class="tweet-time">- 2hr</span>
+          </header>
+          <p class="tweet-text">First tweet what's going on!? #Tweeter #CSCI3342
+          </p>
+          <footer class="tweet-actions">
+            <button type="button" class="tweet-action-btn">
+              <span class="icon-comment">💬</span>
+            </button>
+            <button type="button" class="tweet-action-btn">
+              <span class="icon-retweet">🔁</span>
+            </button>
+            <button type="button" class="tweet-action-btn">
+              <span class="icon-link">🔗</span>
+            </button>
+            <button type="button" class="tweet-action-btn">
+              <span class="icon-upload">📤</span>
+            </button>
+          </footer>
+        </div>
+      </div>
+    </article>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
